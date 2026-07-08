@@ -1,7 +1,4 @@
-export type HeartRateSample = {
-  bpm: number;
-  timestamp: string;
-};
+import type { HeartRateSample } from '../domain/types';
 
 export const calculateAvgPaceSecPerKm = (durationSeconds: number, distanceMeters: number) => {
   if (durationSeconds <= 0 || distanceMeters <= 0) {
@@ -14,8 +11,6 @@ export const calculateAvgPaceSecPerKm = (durationSeconds: number, distanceMeters
 export const calculateHeartRateSummary = (samples: HeartRateSample[]) => {
   if (samples.length === 0) {
     return {
-      avgHeartRateBpm: undefined,
-      maxHeartRateBpm: undefined,
       heartRateSampleCount: 0,
     };
   }

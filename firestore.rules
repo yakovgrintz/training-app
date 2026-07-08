@@ -16,8 +16,15 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/coachAthleteLinks/$(request.auth.uid + '_' + athleteId)).data.permissions[permissionName] == true;
     }
 
+    function onlyChanged(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
     match /users/{userId} {
-      allow read, write: if isSelf(userId);
+      allow read: if isSelf(userId);
+      allow create: if isSelf(userId) && request.resource.data.defaultLanguage == 'he';
+      allow update: if isSelf(userId) && request.resource.data.roles == resource.data.roles;
+      allow delete: if false;
     }
 
     match /coachAthleteLinks/{linkId} {
@@ -25,8 +32,14 @@ service cloud.firestore {
         resource.data.coachId == request.auth.uid ||
         resource.data.athleteId == request.auth.uid
       );
-      allow create: if signedIn() && request.resource.data.athleteId == request.auth.uid;
-      allow update, delete: if signedIn() && resource.data.athleteId == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.athleteId == request.auth.uid
+        && request.resource.data.status in ['pending', 'active'];
+      allow update: if signedIn()
+        && resource.data.athleteId == request.auth.uid
+        && request.resource.data.coachId == resource.data.coachId
+        && request.resource.data.athleteId == resource.data.athleteId;
+      allow delete: if signedIn() && resource.data.athleteId == request.auth.uid;
     }
 
     match /trainingPlans/{planId} {
@@ -34,18 +47,27 @@ service cloud.firestore {
         resource.data.athleteId == request.auth.uid ||
         activeCoachLink(resource.data.athleteId, 'viewDashboard')
       );
-      allow create: if signedIn() && request.resource.data.athleteId == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.athleteId == request.auth.uid
+        && request.resource.data.activeVersionId is string;
       allow update: if signedIn() && (
         resource.data.athleteId == request.auth.uid ||
         activeCoachLink(resource.data.athleteId, 'editPlan')
-      );
+      )
+      && request.resource.data.athleteId == resource.data.athleteId
+      && onlyChanged(['activeVersionId', 'titleHe', 'updatedAt']);
+      allow delete: if false;
 
       match /versions/{versionId} {
         allow read: if signedIn() && (
           resource.data.athleteId == request.auth.uid ||
           activeCoachLink(resource.data.athleteId, 'viewDashboard')
         );
-        allow create: if signedIn() && (
+        allow create: if signedIn()
+          && request.resource.data.planId == planId
+          && request.resource.data.versionNumber is int
+          && request.resource.data.workouts is list
+          && (
           request.resource.data.athleteId == request.auth.uid ||
           activeCoachLink(request.resource.data.athleteId, 'editPlan')
         );
@@ -58,7 +80,15 @@ service cloud.firestore {
         resource.data.athleteId == request.auth.uid ||
         activeCoachLink(resource.data.athleteId, 'viewRawLogs')
       );
-      allow create, update: if signedIn() && request.resource.data.athleteId == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.athleteId == request.auth.uid
+        && request.resource.data.planVersionId is string
+        && request.resource.data.planVersionId.size() > 0;
+      allow update: if signedIn()
+        && resource.data.athleteId == request.auth.uid
+        && request.resource.data.athleteId == resource.data.athleteId
+        && request.resource.data.planId == resource.data.planId
+        && request.resource.data.planVersionId == resource.data.planVersionId;
       allow delete: if signedIn() && resource.data.athleteId == request.auth.uid;
     }
 
@@ -73,7 +103,9 @@ service cloud.firestore {
 
     match /exercises/{exerciseId} {
       allow read: if signedIn();
-      allow create: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.isBuiltIn == false
+        && request.resource.data.ownerUserId == request.auth.uid;
       allow update, delete: if signedIn() && resource.data.ownerUserId == request.auth.uid;
     }
 

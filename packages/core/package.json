@@ -10,7 +10,7 @@
     "lint": "echo 'lint placeholder for @fitness/core'"
   },
   "devDependencies": {
-    "typescript": "latest",
+    "typescript": "^5.9.3",
     "vitest": "latest"
   }
 }

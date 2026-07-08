@@ -11,9 +11,12 @@
     "@fitness/core": "workspace:*",
     "@fitness/firebase": "workspace:*",
     "@fitness/workout-engine": "workspace:*",
-    "jotai": "latest"
+    "jotai": "latest",
+    "react": "latest",
+    "react-native": "latest"
   },
   "devDependencies": {
-    "typescript": "latest"
+    "@types/react": "latest",
+    "typescript": "^5.9.3"
   }
 }

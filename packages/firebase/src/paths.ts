@@ -1,10 +1,18 @@
 export const firestorePaths = {
+  users: () => 'users',
   user: (userId: string) => `users/${userId}`,
+  coachAthleteLinks: () => 'coachAthleteLinks',
   coachAthleteLink: (coachId: string, athleteId: string) => `coachAthleteLinks/${coachId}_${athleteId}`,
+  trainingPlans: () => 'trainingPlans',
   trainingPlan: (planId: string) => `trainingPlans/${planId}`,
+  planVersions: (planId: string) => `trainingPlans/${planId}/versions`,
   planVersion: (planId: string, versionId: string) => `trainingPlans/${planId}/versions/${versionId}`,
+  workoutLogs: () => 'workoutLogs',
   workoutLog: (logId: string) => `workoutLogs/${logId}`,
+  exercises: () => 'exercises',
   exercise: (exerciseId: string) => `exercises/${exerciseId}`,
+  testSurveys: () => 'testSurveys',
   testSurvey: (surveyId: string) => `testSurveys/${surveyId}`,
+  auditLogs: () => 'auditLogs',
   auditLog: (auditId: string) => `auditLogs/${auditId}`,
 };

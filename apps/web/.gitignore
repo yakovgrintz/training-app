@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+coverage/
+.turbo/
+.vercel/
+.env
+.env.*
+!.env.example

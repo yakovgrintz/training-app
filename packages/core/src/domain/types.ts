@@ -1,5 +1,15 @@
 export type UserRole = 'athlete' | 'coach' | 'admin';
 
+export type UserProfile = {
+  id: string;
+  displayName: string;
+  email: string;
+  roles: UserRole[];
+  defaultLanguage: 'he';
+  createdAt: string;
+  updatedAt: string;
+};
+
 export type PermissionSet = {
   viewDashboard: boolean;
   viewRawLogs: boolean;
@@ -76,6 +86,8 @@ export type GuidedRunPlan = {
   segments: RunSegment[];
 };
 
+export type PlannedWorkoutType = 'strength' | 'run' | 'mixed' | 'rest' | 'test';
+
 export type PlannedExercise = {
   id: string;
   exerciseId: string;
@@ -95,7 +107,7 @@ export type PlannedExercise = {
 export type PlannedWorkout = {
   id: string;
   nameHe: string;
-  type: 'strength' | 'run' | 'mixed' | 'rest' | 'test';
+  type: PlannedWorkoutType;
   dayOfWeek: 0 | 1 | 2 | 3 | 4 | 5 | 6;
   plannedExercises: PlannedExercise[];
   runPlan?: GuidedRunPlan;
@@ -135,6 +147,11 @@ export type ImportedRunMetrics = {
   avgHeartRateBpm?: number;
   maxHeartRateBpm?: number;
   heartRateSampleCount?: number;
+};
+
+export type HeartRateSample = {
+  bpm: number;
+  timestamp: string;
 };
 
 export type ExerciseSetLog = {
@@ -199,4 +216,26 @@ export type WorkoutLog = {
   survey: WorkoutSurvey;
   createdAt: string;
   updatedAt: string;
+};
+
+export type TestSurvey = {
+  id: string;
+  athleteId: string;
+  date: string;
+  testType: 'monthly' | 'run_300' | 'run_3000' | 'strength' | 'other';
+  results: Record<string, number | string | boolean | null>;
+  survey: WorkoutSurvey;
+  createdAt: string;
+};
+
+export type AuditLog = {
+  id: string;
+  actorUserId: string;
+  actorRole: UserRole;
+  action: 'plan_version_created' | 'coach_link_created' | 'coach_link_updated' | 'workout_log_created';
+  targetType: 'trainingPlan' | 'coachAthleteLink' | 'workoutLog' | 'exercise';
+  targetId: string;
+  athleteId?: string;
+  metadata: Record<string, string | number | boolean | null>;
+  createdAt: string;
 };

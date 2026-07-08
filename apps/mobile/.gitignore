@@ -1,0 +1,11 @@
+node_modules/
+coverage/
+.expo/
+.gradle/
+android/build/
+android/app/build/
+ios/build/
+DerivedData/
+.env
+.env.*
+!.env.example
