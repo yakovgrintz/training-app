@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function activeCoachLink(athleteId, permissionName) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/coachAthleteLinks/$(request.auth.uid + '_' + athleteId))
+        && get(/databases/$(database)/documents/coachAthleteLinks/$(request.auth.uid + '_' + athleteId)).data.status == 'active'
+        && get(/databases/$(database)/documents/coachAthleteLinks/$(request.auth.uid + '_' + athleteId)).data.permissions[permissionName] == true;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isSelf(userId);
+    }
+
+    match /coachAthleteLinks/{linkId} {
+      allow read: if signedIn() && (
+        resource.data.coachId == request.auth.uid ||
+        resource.data.athleteId == request.auth.uid
+      );
+      allow create: if signedIn() && request.resource.data.athleteId == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.athleteId == request.auth.uid;
+    }
+
+    match /trainingPlans/{planId} {
+      allow read: if signedIn() && (
+        resource.data.athleteId == request.auth.uid ||
+        activeCoachLink(resource.data.athleteId, 'viewDashboard')
+      );
+      allow create: if signedIn() && request.resource.data.athleteId == request.auth.uid;
+      allow update: if signedIn() && (
+        resource.data.athleteId == request.auth.uid ||
+        activeCoachLink(resource.data.athleteId, 'editPlan')
+      );
+
+      match /versions/{versionId} {
+        allow read: if signedIn() && (
+          resource.data.athleteId == request.auth.uid ||
+          activeCoachLink(resource.data.athleteId, 'viewDashboard')
+        );
+        allow create: if signedIn() && (
+          request.resource.data.athleteId == request.auth.uid ||
+          activeCoachLink(request.resource.data.athleteId, 'editPlan')
+        );
+        allow update, delete: if false;
+      }
+    }
+
+    match /workoutLogs/{logId} {
+      allow read: if signedIn() && (
+        resource.data.athleteId == request.auth.uid ||
+        activeCoachLink(resource.data.athleteId, 'viewRawLogs')
+      );
+      allow create, update: if signedIn() && request.resource.data.athleteId == request.auth.uid;
+      allow delete: if signedIn() && resource.data.athleteId == request.auth.uid;
+    }
+
+    match /testSurveys/{surveyId} {
+      allow read: if signedIn() && (
+        resource.data.athleteId == request.auth.uid ||
+        activeCoachLink(resource.data.athleteId, 'viewRawLogs')
+      );
+      allow create, update: if signedIn() && request.resource.data.athleteId == request.auth.uid;
+      allow delete: if signedIn() && resource.data.athleteId == request.auth.uid;
+    }
+
+    match /exercises/{exerciseId} {
+      allow read: if signedIn();
+      allow create: if signedIn();
+      allow update, delete: if signedIn() && resource.data.ownerUserId == request.auth.uid;
+    }
+
+    match /auditLogs/{auditId} {
+      allow read: if signedIn() && (
+        resource.data.actorUserId == request.auth.uid ||
+        resource.data.athleteId == request.auth.uid ||
+        activeCoachLink(resource.data.athleteId, 'viewDashboard')
+      );
+      allow create: if signedIn();
+      allow update, delete: if false;
+    }
+  }
+}
