@@ -24,6 +24,16 @@ export const createFirestoreRepositories = (db: Firestore): FitnessRepositories 
       listForPlan: (planId) => {
         return dbOps.listCollection<PlanVersion>(db, firestorePaths.planVersions(planId), [dbOps.orderBy('versionNumber', 'desc')]);
       },
+      saveNewActiveVersion: async (input) => {
+        const batch = dbOps.writeBatch(db);
+        batch.set(dbOps.doc(db, firestorePaths.planVersion(input.planId, input.version.id)), input.version);
+        batch.update(dbOps.doc(db, firestorePaths.trainingPlan(input.planId)), {
+          activeVersionId: input.version.id,
+          updatedAt: input.updatedAt,
+        });
+        batch.set(dbOps.doc(db, firestorePaths.auditLog(input.auditLog.id)), input.auditLog);
+        await batch.commit();
+      },
     },
     exercises: {
       getById: (exerciseId) => dbOps.readDocument<Exercise>(db, firestorePaths.exercise(exerciseId)),

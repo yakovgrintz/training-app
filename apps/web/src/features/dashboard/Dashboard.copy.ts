@@ -12,6 +12,7 @@ export const dashboardCopy = {
     athleteDashboard: 'דאשבורד מתאמן',
     coachDashboard: 'דאשבורד מדא״גית',
     trainingPlan: 'תכנית אימונים',
+    planEditor: 'עריכת אימון',
     permissions: 'הרשאות',
   },
   athlete: {

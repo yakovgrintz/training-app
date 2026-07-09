@@ -7,6 +7,7 @@ import {
   query,
   setDoc,
   updateDoc,
+  writeBatch,
   where,
   type DocumentData,
   type Firestore,
@@ -43,6 +44,8 @@ export const firestoreRepositoryPrimitives = {
   writeDocument,
   patchDocument,
   listCollection,
+  doc,
   orderBy,
   where,
+  writeBatch,
 };

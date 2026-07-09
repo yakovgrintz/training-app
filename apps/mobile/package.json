@@ -3,20 +3,27 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
+    "start": "expo start",
+    "dev": "expo start",
+    "ios": "expo start --ios",
+    "android": "expo start --android",
+    "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "test": "echo 'mobile tests placeholder'",
+    "test": "vitest run",
     "lint": "echo 'mobile lint placeholder'"
   },
   "dependencies": {
     "@fitness/core": "workspace:*",
     "@fitness/firebase": "workspace:*",
     "@fitness/workout-engine": "workspace:*",
+    "expo": "latest",
     "jotai": "latest",
     "react": "latest",
     "react-native": "latest"
   },
   "devDependencies": {
     "@types/react": "latest",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "latest"
   }
 }

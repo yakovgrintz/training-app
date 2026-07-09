@@ -1,6 +1,6 @@
 # How To Play The System
 
-This document explains how to run the current foundation build locally. It covers tasks 00-03 only.
+This document explains how to run the current local build. It covers tasks 00-07.
 
 ## Current Scope
 
@@ -10,16 +10,21 @@ Implemented:
 - Shared core domain models, seed training data, and metric utilities.
 - Firebase client boundary, auth wrapper, Firestore path builders, and repositories.
 - Firestore rules draft for ownership and coach-link permissions.
-- Hebrew RTL web login screen and protected dashboard placeholders.
+- Hebrew RTL web login screen, dashboard placeholders, and plan editor.
+- Expo Go-compatible mobile shell.
+- Foreground strength logging flow.
+- Pure cue scheduling and preview.
 
 Not implemented yet:
 
-- Real workout plan editor.
-- Mobile workout flow.
 - HealthKit import.
+- Background audio.
+- GPS tracking.
+- Locked-screen cue execution.
 - Coach-athlete invitation UI.
 - Full dashboards and charts.
 - Production onboarding.
+- Automatic progression recommendations.
 
 ## Install
 
@@ -97,8 +102,43 @@ Available protected routes:
 
 - `/dashboard/athlete`
 - `/dashboard/coach`
+- `/dashboard/plan-editor`
 
-These screens are placeholders. They show Hebrew RTL empty states and navigation only. They do not yet load real dashboard data.
+The plan editor currently demonstrates version editing behavior with seed data and repository-shaped save logic. Real organization/user selection and full production workflows are later work.
+
+## Run The Mobile App With Expo Go
+
+Start the Expo development server:
+
+```sh
+corepack pnpm --filter mobile start
+```
+
+Use Expo Go to scan the QR code, or run one of:
+
+```sh
+corepack pnpm --filter mobile ios
+corepack pnpm --filter mobile android
+```
+
+The mobile app is intentionally Expo Go-compatible in this branch. There are no native `ios/` or `android/` folders.
+
+Implemented mobile areas:
+
+- Hebrew RTL tab shell.
+- Today screen placeholder.
+- Strength logging flow.
+- Cue preview/rest cue display.
+- Settings/progress/survey placeholders.
+
+Not supported in Expo Go in this branch:
+
+- HealthKit import.
+- Background audio.
+- GPS tracking.
+- Locked-screen cue execution.
+
+Those require later native work with Expo Dev Client or native builds.
 
 ## Checks
 
@@ -110,4 +150,23 @@ corepack pnpm test
 corepack pnpm lint
 ```
 
-Current lint scripts are placeholders in several packages. Typecheck and unit tests are the main automated checks at this stage.
+Package-specific examples:
+
+```sh
+corepack pnpm --filter @fitness/core test
+corepack pnpm --filter @fitness/workout-engine test
+corepack pnpm --filter @fitness/firebase test
+corepack pnpm --filter web test
+corepack pnpm --filter mobile test
+```
+
+Current lint scripts are placeholders in several packages. Typecheck, unit tests, and integration-style repository tests are the main automated checks at this stage.
+
+## Product Guardrails
+
+- The system records and displays training data.
+- It does not recommend automatic progression.
+- Athletes and coaches manually edit plans.
+- Plan edits create new versions.
+- Logs retain `planVersionId` and target snapshots.
+- Cue scheduling in this branch is preview/planning only, not reliable background execution.

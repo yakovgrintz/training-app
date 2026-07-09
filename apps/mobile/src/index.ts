@@ -1,3 +1,5 @@
-export type MobileAppBootstrapStatus = 'placeholder';
+export { MobileApp } from './MobileApp';
 
-export const mobileAppBootstrapStatus: MobileAppBootstrapStatus = 'placeholder';
+export type MobileAppBootstrapStatus = 'expo_go_shell';
+
+export const mobileAppBootstrapStatus: MobileAppBootstrapStatus = 'expo_go_shell';

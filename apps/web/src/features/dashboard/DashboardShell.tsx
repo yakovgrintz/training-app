@@ -32,6 +32,9 @@ export const DashboardShell = ({ children }: DashboardShellProps) => {
           <Link className={styles.navLink} href="/dashboard/athlete">
             {dashboardCopy.nav.trainingPlan}
           </Link>
+          <Link className={styles.navLink} href="/dashboard/plan-editor">
+            {dashboardCopy.nav.planEditor}
+          </Link>
           <Link className={styles.navLink} href="/dashboard/athlete">
             {dashboardCopy.nav.permissions}
           </Link>

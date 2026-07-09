@@ -1,4 +1,4 @@
-import type { CoachAthleteLink, Exercise, PlanVersion, TrainingPlan, UserProfile, WorkoutLog } from '@fitness/core';
+import type { AuditLog, CoachAthleteLink, Exercise, PlanVersion, TrainingPlan, UserProfile, WorkoutLog } from '@fitness/core';
 
 export type UserRepository = {
   getById: (userId: string) => Promise<UserProfile | null>;
@@ -15,6 +15,14 @@ export type PlanVersionRepository = {
   getById: (planId: string, versionId: string) => Promise<PlanVersion | null>;
   create: (version: PlanVersion) => Promise<void>;
   listForPlan: (planId: string) => Promise<PlanVersion[]>;
+  saveNewActiveVersion: (input: SaveNewActivePlanVersionInput) => Promise<void>;
+};
+
+export type SaveNewActivePlanVersionInput = {
+  planId: string;
+  version: PlanVersion;
+  updatedAt: string;
+  auditLog: AuditLog;
 };
 
 export type ExerciseRepository = {
