@@ -34,11 +34,19 @@ service cloud.firestore {
       );
       allow create: if signedIn()
         && request.resource.data.athleteId == request.auth.uid
-        && request.resource.data.status in ['pending', 'active'];
+        && request.resource.data.status in ['pending', 'active']
+        && request.resource.data.coachId is string
+        && request.resource.data.permissions.viewDashboard is bool
+        && request.resource.data.permissions.viewRawLogs is bool
+        && request.resource.data.permissions.editPlan is bool;
       allow update: if signedIn()
         && resource.data.athleteId == request.auth.uid
         && request.resource.data.coachId == resource.data.coachId
-        && request.resource.data.athleteId == resource.data.athleteId;
+        && request.resource.data.athleteId == resource.data.athleteId
+        && request.resource.data.status in ['pending', 'active', 'revoked']
+        && request.resource.data.permissions.viewDashboard is bool
+        && request.resource.data.permissions.viewRawLogs is bool
+        && request.resource.data.permissions.editPlan is bool;
       allow delete: if signedIn() && resource.data.athleteId == request.auth.uid;
     }
 
@@ -115,7 +123,12 @@ service cloud.firestore {
         resource.data.athleteId == request.auth.uid ||
         activeCoachLink(resource.data.athleteId, 'viewDashboard')
       );
-      allow create: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.actorUserId == request.auth.uid
+        && request.resource.data.createdAt is string
+        && request.resource.data.action is string
+        && request.resource.data.targetType is string
+        && request.resource.data.targetId is string;
       allow update, delete: if false;
     }
   }

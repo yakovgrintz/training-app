@@ -1,9 +1,9 @@
 export const mobileAppCopy = {
   authTitle: 'כניסה לאפליקציה',
-  authSubtitle: 'מסך התחברות בסיסי. חיבור Firebase מלא ימשיך דרך שכבת השירותים.',
   tabs: {
     today: 'היום',
     workout: 'אימון',
+    runs: 'ריצות',
     progress: 'התקדמות',
     surveys: 'סקרים',
     settings: 'הגדרות',
@@ -13,4 +13,5 @@ export const mobileAppCopy = {
     surveys: 'סקרים יופיעו כאן בהמשך.',
     settings: 'הגדרות והרשאות יופיעו כאן בהמשך.',
   },
+  signedInAs: 'מחובר כ־',
 } as const;

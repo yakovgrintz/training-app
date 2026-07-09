@@ -1,0 +1,20 @@
+export const mobileAuthCopy = {
+  title: 'כניסה לאפליקציה',
+  subtitle: 'התחברות עם Firebase Auth. הרשאות ופרופיל נטענים מ-Firestore אחרי הכניסה.',
+  emailLabel: 'אימייל',
+  passwordLabel: 'סיסמה',
+  signIn: 'כניסה',
+  signingIn: 'מתחבר...',
+  signOut: 'יציאה',
+  loading: 'בודק התחברות...',
+  unauthenticated: 'יש להתחבר כדי להמשיך.',
+  permissionDenied: 'אין לך הרשאה למסך הזה.',
+  resetPassword: 'איפוס סיסמה',
+  resettingPassword: 'שולח קישור...',
+  resetPasswordSuccess: 'נשלח קישור איפוס אם האימייל קיים במערכת.',
+  errors: {
+    configuration: 'חסרה הגדרת Firebase לאפליקציה.',
+    credentials: 'לא הצלחנו להתחבר. בדוק אימייל וסיסמה ונסה שוב.',
+    resetPassword: 'לא הצלחנו לשלוח קישור איפוס.',
+  },
+} as const;

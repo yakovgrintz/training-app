@@ -4,4 +4,8 @@ export * from './metrics/runMetrics';
 export * from './metrics/planMetrics';
 export * from './planVersion/planVersionHelpers';
 export * from './logging/strengthLogBuilder';
+export * from './permissions/accessState';
+export * from './permissions/sharingPermissions';
+export * from './health/healthProvider';
+export * from './dashboard/dashboardMetrics';
 export * from './seed/seedTrainingPlan';

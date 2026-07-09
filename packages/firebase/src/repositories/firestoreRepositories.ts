@@ -54,6 +54,12 @@ export const createFirestoreRepositories = (db: Firestore): FitnessRepositories 
       getByCoachAndAthlete: (coachId, athleteId) => {
         return dbOps.readDocument<CoachAthleteLink>(db, firestorePaths.coachAthleteLink(coachId, athleteId));
       },
+      listForCoach: (coachId) => {
+        return dbOps.listCollection<CoachAthleteLink>(db, firestorePaths.coachAthleteLinks(), [dbOps.where('coachId', '==', coachId)]);
+      },
+      listForAthlete: (athleteId) => {
+        return dbOps.listCollection<CoachAthleteLink>(db, firestorePaths.coachAthleteLinks(), [dbOps.where('athleteId', '==', athleteId)]);
+      },
       create: (link) => dbOps.writeDocument(db, firestorePaths.coachAthleteLink(link.coachId, link.athleteId), link),
       update: (link) => dbOps.writeDocument(db, firestorePaths.coachAthleteLink(link.coachId, link.athleteId), link),
     },

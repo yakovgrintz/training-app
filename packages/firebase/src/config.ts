@@ -20,10 +20,10 @@ export const isFirebaseClientConfigError = (error: unknown) => {
 };
 
 export const readFirebaseClientConfig = (env: Record<string, string | undefined>): FirebaseClientConfig => {
-  const apiKey = env.NEXT_PUBLIC_FIREBASE_API_KEY;
-  const authDomain = env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN;
-  const projectId = env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
-  const appId = env.NEXT_PUBLIC_FIREBASE_APP_ID;
+  const apiKey = env.NEXT_PUBLIC_FIREBASE_API_KEY ?? env.EXPO_PUBLIC_FIREBASE_API_KEY;
+  const authDomain = env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN ?? env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN;
+  const projectId = env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ?? env.EXPO_PUBLIC_FIREBASE_PROJECT_ID;
+  const appId = env.NEXT_PUBLIC_FIREBASE_APP_ID ?? env.EXPO_PUBLIC_FIREBASE_APP_ID;
 
   if (!apiKey || !authDomain || !projectId || !appId) {
     throw new FirebaseClientConfigError();
@@ -34,15 +34,18 @@ export const readFirebaseClientConfig = (env: Record<string, string | undefined>
     authDomain,
     projectId,
     appId,
-    useEmulators: env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === 'true',
+    useEmulators: env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === 'true' || env.EXPO_PUBLIC_USE_FIREBASE_EMULATORS === 'true',
   };
 
-  if (env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET) {
-    config.storageBucket = env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET;
+  const storageBucket = env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET ?? env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET;
+  const messagingSenderId = env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID ?? env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID;
+
+  if (storageBucket) {
+    config.storageBucket = storageBucket;
   }
 
-  if (env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID) {
-    config.messagingSenderId = env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID;
+  if (messagingSenderId) {
+    config.messagingSenderId = messagingSenderId;
   }
 
   return config;

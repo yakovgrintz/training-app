@@ -1,0 +1,20 @@
+export const healthImportCopy = {
+  title: 'ייבוא ריצות',
+  subtitle: 'תצוגת הכנה ל-HealthKit דרך ספק בריאות ניטרלי. שימוש אמיתי דורש Expo Dev Client או בנייה native.',
+  sampleRunTitle: 'ריצת בוקר',
+  requestPermissions: 'בדוק הרשאות',
+  loadRecentRuns: 'טען ריצות אחרונות',
+  saveRun: 'שמור ריצה',
+  saved: 'הריצה נשמרה כטיוטת לוג מקומית.',
+  unsupported: 'הפלטפורמה לא תומכת בייבוא בריאות בסביבה הזו.',
+  missingHeartRate: 'לא נמצא מקור דופק לאימון הזה',
+  distance: 'מרחק',
+  duration: 'זמן',
+  kilometerUnit: 'ק״מ',
+  minuteUnit: 'דק׳',
+  healthReason: {
+    permission_denied: 'לא אושרה גישה לנתוני בריאות.',
+    unsupported_platform: 'הפלטפורמה לא תומכת בייבוא בריאות בסביבה הזו.',
+    native_module_unavailable: 'מודול HealthKit native לא זמין בסביבה הזו.',
+  },
+} as const;

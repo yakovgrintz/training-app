@@ -1,6 +1,7 @@
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
   type Auth,
@@ -29,6 +30,7 @@ export type AuthRepository = {
   subscribe: (handler: AuthStateHandler) => Unsubscribe;
   signInWithEmail: (email: string, password: string) => Promise<AuthUser>;
   signUpWithEmail: (email: string, password: string) => Promise<AuthUser>;
+  sendPasswordReset: (email: string) => Promise<void>;
   signOut: () => Promise<void>;
 };
 
@@ -49,6 +51,9 @@ export const createAuthRepository = (auth: Auth): AuthRepository => {
     signUpWithEmail: async (email, password) => {
       const credential = await createUserWithEmailAndPassword(auth, email, password);
       return toAuthUser(credential.user);
+    },
+    sendPasswordReset: async (email) => {
+      await sendPasswordResetEmail(auth, email);
     },
     signOut: async () => {
       await signOut(auth);

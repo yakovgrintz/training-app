@@ -10,6 +10,32 @@ export const styles = StyleSheet.create({
     flex: 1,
     padding: 18,
   },
+  authBar: {
+    minHeight: 52,
+    flexDirection: 'row-reverse',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderBottomWidth: 1,
+    borderBottomColor: '#d9dee5',
+    backgroundColor: '#ffffff',
+    paddingHorizontal: 14,
+  },
+  authText: {
+    color: '#5f6b7a',
+    flex: 1,
+    textAlign: 'right',
+  },
+  signOutButton: {
+    minHeight: 34,
+    justifyContent: 'center',
+    borderRadius: 6,
+    backgroundColor: '#edf4f2',
+    paddingHorizontal: 12,
+  },
+  signOutText: {
+    color: '#1f6f5b',
+    fontWeight: '800',
+  },
   tabBar: {
     flexDirection: 'row-reverse',
     borderTopWidth: 1,

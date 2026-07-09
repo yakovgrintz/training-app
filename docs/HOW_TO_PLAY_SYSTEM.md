@@ -1,6 +1,6 @@
 # How To Play The System
 
-This document explains how to run the current local build. It covers tasks 00-07.
+This document explains how to run the current local build. It covers tasks 00-10.
 
 ## Current Scope
 
@@ -14,16 +14,20 @@ Implemented:
 - Expo Go-compatible mobile shell.
 - Foreground strength logging flow.
 - Pure cue scheduling and preview.
+- Firebase Auth sign-in, sign-out, loading, unauthenticated, denied, and password-reset states.
+- Factual athlete/coach dashboard metric views.
+- Coach-athlete sharing and permission editor UI.
+- Platform-neutral HealthProvider with mocked HealthKit import preview.
 
 Not implemented yet:
 
-- HealthKit import.
 - Background audio.
 - GPS tracking.
 - Locked-screen cue execution.
-- Coach-athlete invitation UI.
-- Full dashboards and charts.
+- Full production charts.
 - Production onboarding.
+- Self-service sign-up.
+- Real HealthKit native module wiring.
 - Automatic progression recommendations.
 
 ## Install
@@ -92,9 +96,20 @@ The root route redirects to the athlete dashboard. If the user is not signed in,
 
 ## Login Flow
 
-The current login screen uses Firebase email/password auth.
+The current login screen uses Firebase email/password auth. Sign-up is not enabled in this branch; users are manually created or seeded in Firebase Auth. Password reset is available from the login screen.
 
 If Firebase env variables are missing, the screen shows a setup/configuration error in Hebrew. If Firebase is configured but credentials fail, it shows a login failure message in Hebrew.
+
+Firebase Auth is the identity layer for both mobile and web. Firestore stores app profiles, roles, coach-athlete links, permissions, and audit metadata. Passwords and custom credentials are not stored in Firestore.
+
+Dynamic coach-athlete permissions are Firestore link fields:
+
+- `viewDashboard`
+- `viewRawLogs`
+- `editPlan`
+- active/revoked link status
+
+Firebase custom claims, if added later, should be limited to coarse global roles such as admin or organization-level access.
 
 ## Current Dashboard Views
 
@@ -103,8 +118,32 @@ Available protected routes:
 - `/dashboard/athlete`
 - `/dashboard/coach`
 - `/dashboard/plan-editor`
+- `/dashboard/sharing`
 
-The plan editor currently demonstrates version editing behavior with seed data and repository-shaped save logic. Real organization/user selection and full production workflows are later work.
+Dashboards show factual completion, strength, running, heart-rate, RPE, and pain data only. They do not recommend progression. The plan editor demonstrates version editing behavior with seed data and repository-shaped save logic. Sharing demonstrates invite, approve, revoke, and permission editing state.
+
+`viewDashboard` allows linked coaches to see summary dashboard data. `viewRawLogs` gates raw workout log/detail access. Revoked links remove access.
+
+## Configure The Mobile App
+
+Create a local env file from the example when testing real Firebase Auth in Expo:
+
+```sh
+cp apps/mobile/.env.example apps/mobile/.env
+```
+
+Fill the required Expo public Firebase values:
+
+- `EXPO_PUBLIC_FIREBASE_API_KEY`
+- `EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN`
+- `EXPO_PUBLIC_FIREBASE_PROJECT_ID`
+- `EXPO_PUBLIC_FIREBASE_APP_ID`
+
+For local emulator work, keep:
+
+```sh
+EXPO_PUBLIC_USE_FIREBASE_EMULATORS=true
+```
 
 ## Run The Mobile App With Expo Go
 
@@ -126,19 +165,35 @@ The mobile app is intentionally Expo Go-compatible in this branch. There are no 
 Implemented mobile areas:
 
 - Hebrew RTL tab shell.
+- Firebase Auth sign-in/sign-out/password-reset UI.
 - Today screen placeholder.
 - Strength logging flow.
+- Mocked run import preview through `HealthProvider`.
 - Cue preview/rest cue display.
 - Settings/progress/survey placeholders.
 
 Not supported in Expo Go in this branch:
 
-- HealthKit import.
+- Real HealthKit native import.
 - Background audio.
 - GPS tracking.
 - Locked-screen cue execution.
 
-Those require later native work with Expo Dev Client or native builds.
+Those require later native work with Expo Dev Client or native builds. Generated Expo prebuild `ios/` and `android/` folders must not be committed in this branch.
+
+## HealthKit Real-Device Checklist
+
+The current implementation includes a platform-neutral `HealthProvider` interface and mock/test provider. Real HealthKit support should be added through an Expo Dev Client-compatible path: a config plugin, an existing native-capable package, or a dedicated native module package if needed.
+
+Before claiming real HealthKit support:
+
+- Build a Dev Client or native-capable iOS build.
+- Request HealthKit workout, distance, duration, energy, and heart-rate read permissions.
+- Import a recent running workout on a real iPhone.
+- Confirm missing heart-rate data shows: `לא נמצא מקור דופק לאימון הזה`.
+- Confirm no Apple Watch dependency is required for importing workouts that exist in Apple Health.
+- Confirm this branch does not write back to HealthKit.
+- Do not commit generated `ios/` or `android/` folders.
 
 ## Checks
 

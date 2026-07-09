@@ -30,8 +30,12 @@ export const LoginScreen = () => {
             />
           </label>
           {s.errorHe ? <p className={styles.error}>{s.errorHe}</p> : null}
+          {s.messageHe ? <p className={styles.message}>{s.messageHe}</p> : null}
           <button className={styles.button} type="submit" disabled={s.isLoading}>
             {s.isLoading ? authCopy.submittingLabel : authCopy.submitLabel}
+          </button>
+          <button className={styles.secondaryButton} type="button" disabled={s.isResetLoading || s.email.trim().length === 0} onClick={s.resetPassword}>
+            {s.isResetLoading ? authCopy.resetPasswordSubmittingLabel : authCopy.resetPasswordLabel}
           </button>
         </form>
       </section>

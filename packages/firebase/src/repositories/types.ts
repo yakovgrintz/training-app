@@ -39,6 +39,8 @@ export type WorkoutLogRepository = {
 
 export type CoachAthleteLinkRepository = {
   getByCoachAndAthlete: (coachId: string, athleteId: string) => Promise<CoachAthleteLink | null>;
+  listForCoach: (coachId: string) => Promise<CoachAthleteLink[]>;
+  listForAthlete: (athleteId: string) => Promise<CoachAthleteLink[]>;
   create: (link: CoachAthleteLink) => Promise<void>;
   update: (link: CoachAthleteLink) => Promise<void>;
 };

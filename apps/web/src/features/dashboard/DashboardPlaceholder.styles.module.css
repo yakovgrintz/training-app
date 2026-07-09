@@ -43,6 +43,14 @@
   line-height: 1.5;
 }
 
+.metricValue {
+  margin: 0 0 8px;
+  color: #1f6f5b;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
