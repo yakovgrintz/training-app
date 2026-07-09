@@ -2,8 +2,10 @@
 
 import { type FormEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { isFirebaseClientConfigError } from '@fitness/firebase';
 
 import { getWebAuthRepository } from '../../lib/firebaseClient';
+import { authCopy } from './Auth.copy';
 
 export const useLoginScreen = () => {
   const router = useRouter();
@@ -21,8 +23,8 @@ export const useLoginScreen = () => {
       const auth = getWebAuthRepository();
       await auth.signInWithEmail(email, password);
       router.replace('/dashboard/athlete');
-    } catch {
-      setErrorHe('לא הצלחנו להתחבר. בדוק אימייל וסיסמה ונסה שוב.');
+    } catch (error: unknown) {
+      setErrorHe(isFirebaseClientConfigError(error) ? authCopy.errors.configuration : authCopy.errors.credentials);
     } finally {
       setIsLoading(false);
     }

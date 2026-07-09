@@ -1,0 +1,37 @@
+export const dashboardCopy = {
+  loading: 'טוען...',
+  brand: 'מערכת אימונים',
+  navAriaLabel: 'ניווט ראשי',
+  fallbackUser: 'משתמש מחובר',
+  signOut: 'יציאה',
+  metadata: {
+    title: 'מערכת אימונים',
+    description: 'דאשבורד אימונים בעברית',
+  },
+  nav: {
+    athleteDashboard: 'דאשבורד מתאמן',
+    coachDashboard: 'דאשבורד מדא״גית',
+    trainingPlan: 'תכנית אימונים',
+    permissions: 'הרשאות',
+  },
+  athlete: {
+    title: 'דאשבורד מתאמן',
+    subtitle: 'תצוגת בסיס לנתוני אימונים, ריצה וסקרים.',
+    weeklyWorkoutsTitle: 'אימונים השבוע',
+    weeklyWorkoutsEmpty: 'לא נמצאו אימונים בשבוע הזה',
+    lastRunTitle: 'ריצה אחרונה',
+    missingHeartRate: 'לא נמצא מקור דופק לאימון הזה',
+    trendTitle: 'מגמה',
+    trendEmpty: 'אין עדיין מספיק נתונים להצגת מגמה',
+  },
+  coach: {
+    title: 'דאשבורד מדא״גית',
+    subtitle: 'תצוגת בסיס למעקב מתאמנים והרשאות.',
+    athletesTitle: 'מתאמנים',
+    athletesEmpty: 'יוצגו כאן מתאמנים שאישרו גישה.',
+    adherenceTitle: 'עמידה בתכנית',
+    trendEmpty: 'אין עדיין מספיק נתונים להצגת מגמה',
+    editPlanTitle: 'עריכת תכנית',
+    editPlanPlaceholder: 'שמירה כגרסה חדשה תתווסף במשימה הבאה.',
+  },
+} as const;

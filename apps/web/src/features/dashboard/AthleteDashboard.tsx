@@ -1,3 +1,4 @@
+import { dashboardCopy } from './Dashboard.copy';
 import styles from './DashboardPlaceholder.styles.module.css';
 
 export const AthleteDashboard = () => {
@@ -5,22 +6,22 @@ export const AthleteDashboard = () => {
     <section className={styles.root} aria-labelledby="athlete-dashboard-title">
       <div className={styles.header}>
         <h2 id="athlete-dashboard-title" className={styles.title}>
-          דאשבורד מתאמן
+          {dashboardCopy.athlete.title}
         </h2>
-        <p className={styles.subtitle}>תצוגת בסיס לנתוני אימונים, ריצה וסקרים.</p>
+        <p className={styles.subtitle}>{dashboardCopy.athlete.subtitle}</p>
       </div>
       <div className={styles.grid}>
         <article className={styles.card}>
-          <h3 className={styles.cardTitle}>אימונים השבוע</h3>
-          <p className={styles.cardText}>לא נמצאו אימונים בשבוע הזה</p>
+          <h3 className={styles.cardTitle}>{dashboardCopy.athlete.weeklyWorkoutsTitle}</h3>
+          <p className={styles.cardText}>{dashboardCopy.athlete.weeklyWorkoutsEmpty}</p>
         </article>
         <article className={styles.card}>
-          <h3 className={styles.cardTitle}>ריצה אחרונה</h3>
-          <p className={styles.cardText}>לא נמצא מקור דופק לאימון הזה</p>
+          <h3 className={styles.cardTitle}>{dashboardCopy.athlete.lastRunTitle}</h3>
+          <p className={styles.cardText}>{dashboardCopy.athlete.missingHeartRate}</p>
         </article>
         <article className={styles.card}>
-          <h3 className={styles.cardTitle}>מגמה</h3>
-          <p className={styles.cardText}>אין עדיין מספיק נתונים להצגת מגמה</p>
+          <h3 className={styles.cardTitle}>{dashboardCopy.athlete.trendTitle}</h3>
+          <p className={styles.cardText}>{dashboardCopy.athlete.trendEmpty}</p>
         </article>
       </div>
     </section>

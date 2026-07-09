@@ -1,3 +1,4 @@
+import { dashboardCopy } from './Dashboard.copy';
 import styles from './DashboardPlaceholder.styles.module.css';
 
 export const CoachDashboard = () => {
@@ -5,22 +6,22 @@ export const CoachDashboard = () => {
     <section className={styles.root} aria-labelledby="coach-dashboard-title">
       <div className={styles.header}>
         <h2 id="coach-dashboard-title" className={styles.title}>
-          דאשבורד מדא״גית
+          {dashboardCopy.coach.title}
         </h2>
-        <p className={styles.subtitle}>תצוגת בסיס למעקב מתאמנים והרשאות.</p>
+        <p className={styles.subtitle}>{dashboardCopy.coach.subtitle}</p>
       </div>
       <div className={styles.grid}>
         <article className={styles.card}>
-          <h3 className={styles.cardTitle}>מתאמנים</h3>
-          <p className={styles.cardText}>יוצגו כאן מתאמנים שאישרו גישה.</p>
+          <h3 className={styles.cardTitle}>{dashboardCopy.coach.athletesTitle}</h3>
+          <p className={styles.cardText}>{dashboardCopy.coach.athletesEmpty}</p>
         </article>
         <article className={styles.card}>
-          <h3 className={styles.cardTitle}>עמידה בתכנית</h3>
-          <p className={styles.cardText}>אין עדיין מספיק נתונים להצגת מגמה</p>
+          <h3 className={styles.cardTitle}>{dashboardCopy.coach.adherenceTitle}</h3>
+          <p className={styles.cardText}>{dashboardCopy.coach.trendEmpty}</p>
         </article>
         <article className={styles.card}>
-          <h3 className={styles.cardTitle}>עריכת תכנית</h3>
-          <p className={styles.cardText}>שמירה כגרסה חדשה תתווסף במשימה הבאה.</p>
+          <h3 className={styles.cardTitle}>{dashboardCopy.coach.editPlanTitle}</h3>
+          <p className={styles.cardText}>{dashboardCopy.coach.editPlanPlaceholder}</p>
         </article>
       </div>
     </section>

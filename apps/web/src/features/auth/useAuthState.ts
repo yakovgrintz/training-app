@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 
 import { getWebAuthRepository } from '../../lib/firebaseClient';
+import { authCopy } from './Auth.copy';
 import type { AuthViewState } from './Auth.types';
 
 export const useAuthState = (): AuthViewState => {
@@ -27,7 +28,7 @@ export const useAuthState = (): AuthViewState => {
       setState({
         status: 'configuration_error',
         user: null,
-        errorHe: 'חסרה הגדרת Firebase לסביבת הפיתוח.',
+        errorHe: authCopy.errors.configuration,
       });
 
       return undefined;

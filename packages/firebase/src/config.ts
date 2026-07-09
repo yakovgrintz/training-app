@@ -8,6 +8,17 @@ export type FirebaseClientConfig = {
   useEmulators?: boolean;
 };
 
+export class FirebaseClientConfigError extends Error {
+  constructor() {
+    super('Missing Firebase client environment variables.');
+    this.name = 'FirebaseClientConfigError';
+  }
+}
+
+export const isFirebaseClientConfigError = (error: unknown) => {
+  return error instanceof FirebaseClientConfigError;
+};
+
 export const readFirebaseClientConfig = (env: Record<string, string | undefined>): FirebaseClientConfig => {
   const apiKey = env.NEXT_PUBLIC_FIREBASE_API_KEY;
   const authDomain = env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN;
@@ -15,7 +26,7 @@ export const readFirebaseClientConfig = (env: Record<string, string | undefined>
   const appId = env.NEXT_PUBLIC_FIREBASE_APP_ID;
 
   if (!apiKey || !authDomain || !projectId || !appId) {
-    throw new Error('Missing Firebase client environment variables.');
+    throw new FirebaseClientConfigError();
   }
 
   const config: FirebaseClientConfig = {

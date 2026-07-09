@@ -1,5 +1,7 @@
+import { todayScreenCopy } from './TodayScreen.copy';
+
 export const useTodayScreen = () => {
   return {
-    titleHe: 'האימון של היום',
+    titleHe: todayScreenCopy.title,
   };
 };

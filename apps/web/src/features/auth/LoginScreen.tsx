@@ -1,6 +1,7 @@
 'use client';
 
 import styles from './LoginScreen.styles.module.css';
+import { authCopy } from './Auth.copy';
 import { useLoginScreen } from './useLoginScreen';
 
 export const LoginScreen = () => {
@@ -10,16 +11,16 @@ export const LoginScreen = () => {
     <main className={styles.root}>
       <section className={styles.panel} aria-labelledby="login-title">
         <h1 id="login-title" className={styles.title}>
-          כניסה למערכת
+          {authCopy.loginTitle}
         </h1>
-        <p className={styles.subtitle}>התחברות לדאשבורד האימונים למתאמן ולמדא״גית.</p>
+        <p className={styles.subtitle}>{authCopy.loginSubtitle}</p>
         <form className={styles.form} onSubmit={s.submit}>
           <label className={styles.field}>
-            אימייל
+            {authCopy.emailLabel}
             <input className={styles.input} type="email" value={s.email} onChange={(event) => s.setEmail(event.target.value)} required />
           </label>
           <label className={styles.field}>
-            סיסמה
+            {authCopy.passwordLabel}
             <input
               className={styles.input}
               type="password"
@@ -30,7 +31,7 @@ export const LoginScreen = () => {
           </label>
           {s.errorHe ? <p className={styles.error}>{s.errorHe}</p> : null}
           <button className={styles.button} type="submit" disabled={s.isLoading}>
-            {s.isLoading ? 'מתחבר...' : 'כניסה'}
+            {s.isLoading ? authCopy.submittingLabel : authCopy.submitLabel}
           </button>
         </form>
       </section>
